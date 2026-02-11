@@ -2,7 +2,7 @@ import pytest
 
 from app.services.sale_service import SaleService
 from app.repositories.sale_repository import InMemorySaleRepository
-from app.models.sale import PaymentMethod
+from app.domain.sale import PaymentMethod
 from app.exceptions.sale_exceptions import InvalidSaleDataError
 
 

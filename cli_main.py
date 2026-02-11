@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.controllers.sale_controller import SaleController
+from app.controllers.sales_controller import SaleController
 from app.repositories.sqlite_sale_repository import SQLiteSaleRepository
 from app.services.sale_service import SaleService
 

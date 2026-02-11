@@ -1,7 +1,7 @@
 import sqlite3
 from typing import List, Optional
 
-from app.models.sale import Sale, PaymentMethod, SaleStatus
+from app.domain.sale import Sale, PaymentMethod, SaleStatus
 from app.exceptions.sale_exceptions import SaleNotFoundError
 
 

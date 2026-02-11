@@ -1,31 +1,12 @@
-from typing import Dict, List
-
-from app.models.sale import Sale
-from app.exceptions.sale_exceptions import SaleNotFoundError
-
+from sqlalchemy.orm import Session
+from app.db.sale_entity import SaleEntity
 
 class SaleRepository:
-    def add(self, sale: Sale) -> None:
-        raise NotImplementedError
+    def create(self, db: Session, entity: SaleEntity) -> SaleEntity:
+        db.add(entity)
+        db.commit()
+        db.refresh(entity)
+        return entity
 
-    def get(self, sale_id: str) -> Sale:
-        raise NotImplementedError
-
-    def list_all(self) -> List[Sale]:
-        raise NotImplementedError
-
-
-class InMemorySaleRepository(SaleRepository):
-    def __init__(self) -> None:
-        self._storage: Dict[str, Sale] = {}
-
-    def add(self, sale: Sale) -> None:
-        self._storage[sale.sale_id] = sale
-
-    def get(self, sale_id: str) -> Sale:
-        if sale_id not in self._storage:
-            raise SaleNotFoundError("Sale not found")
-        return self._storage[sale_id]
-
-    def list_all(self) -> List[Sale]:
-        return list(self._storage.values())
+    def list_all(self, db: Session) -> list[SaleEntity]:
+        return db.query(SaleEntity).order_by(SaleEntity.id.desc()).all()

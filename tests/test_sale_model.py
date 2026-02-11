@@ -1,6 +1,6 @@
 import pytest
 
-from app.models.sale import PaymentMethod, Sale
+from app.domain.sale import PaymentMethod, Sale
 from app.exceptions.sale_exceptions import InvalidSaleDataError
 
 

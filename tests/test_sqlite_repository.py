@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from app.models.sale import Sale, PaymentMethod
+from app.domain.sale import Sale, PaymentMethod
 from app.repositories.sqlite_sale_repository import SQLiteSaleRepository
 from app.exceptions.sale_exceptions import SaleNotFoundError
 
